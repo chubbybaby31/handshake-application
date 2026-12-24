@@ -29,9 +29,4 @@ Keep job status and next steps in separate data structures keyed by job ID. Comp
 Each job has room for one current step. Due dates appear in the tracker itself. The prototype has no notification delivery, account sync, or employer integrations. The student, recruiter name, companies, and listings are fictional. The navigation around My jobs provides visual context. The unfinished comparison needs a redacted screenshot of the real Saved/My jobs page.
 
 A follow-up usability test could ask students with several applications to find which one needs action next. Compare time and skipped tasks with the existing tracker.
-
-## Publish on GitHub Pages
-
-Push these files to a public GitHub repository. In **Settings → Pages**, choose **Deploy from a branch**, then select **main** and **/(root)**. Once GitHub shows the live URL, open it in a private browser window and repeat the walkthrough above.
-
 [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
