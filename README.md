@@ -32,6 +32,7 @@ The tracker keeps job status and next steps in separate data structures keyed by
 Each job has room for one current step. Snooze moves an overdue step to tomorrow or moves another step one day past its due date. Undo covers the latest snooze or completion in the current page session. Calendar export uses a date-only, all-day event so the task appears on the intended calendar day. An imported event is a snapshot. To reflect a later snooze, update the calendar entry or remove it and import a new one. Everything runs in the browser, with fictional student, recruiter, company, and listing data. The side-by-side comparison needs a redacted screenshot of the real Saved/My jobs page.
 
 A follow-up usability test could ask students with several applications to find which one needs action next. Compare time and skipped tasks with the existing tracker.
+<<<<<<< HEAD
 
 ## AI use
 
@@ -43,4 +44,6 @@ Codex’s initial layout used generic career portal navigation. After seeing the
 
 Push these files to a public GitHub repository. In **Settings → Pages**, choose **Deploy from a branch**, then select **main** and **/(root)**. Once GitHub shows the live URL, open it in a private browser window and repeat the walkthrough above.
 
+=======
+>>>>>>> bc72f70b1a4a3d3e67dbdacb649289597cdb4478
 [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
