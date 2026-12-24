@@ -35,10 +35,19 @@
     <main id="main" tabindex="-1">
       <div class="heading"><div><h1>My jobs</h1><p>Keep track of your saved jobs and applications.</p></div></div>
       <section class="next-card" aria-labelledby="next-title">
-        <div class="next-intro"><span class="next-mark" aria-hidden="true">✓</span><div><h2 id="next-title">Your next steps</h2><p id="next-copy">See what needs your attention in the next 7 days.</p></div></div>
-        <button id="due-toggle" class="secondary" aria-pressed="false" type="button">Due soon <span id="due-count">0</span></button>
+        <div class="next-header">
+          <div class="next-intro"><span class="next-mark" aria-hidden="true">✓</span><div><h2 id="next-title" tabindex="-1">Your next steps</h2><p id="queue-count"></p></div></div>
+          <button id="due-toggle" class="secondary" aria-controls="job-tracker" aria-pressed="false" type="button">Filter jobs due soon <span id="due-count">0</span></button>
+        </div>
+        <div id="action-feedback" class="action-feedback" hidden>
+          <p id="action-message" role="status"></p>
+          <button id="undo" class="secondary" type="button" hidden>Undo</button>
+          <button id="dismiss-feedback" class="close" type="button" aria-label="Dismiss feedback">×</button>
+        </div>
+        <div id="queue"></div>
+        <p id="queue-empty" class="queue-empty" hidden>You're caught up. Add a next step from a job below.</p>
       </section>
-      <section class="tracker" aria-label="Job tracker">
+      <section id="job-tracker" class="tracker" aria-label="Job tracker">
         <div role="group" aria-label="Filter by job status" class="stages" id="stages"></div>
         <div class="table-toolbar">
           <p id="results" role="status"></p>

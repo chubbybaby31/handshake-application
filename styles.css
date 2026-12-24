@@ -40,7 +40,8 @@ main { width: min(100%, 1260px); margin: 0 auto; padding: 2rem clamp(1.25rem, 3.
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: clamp(2rem, 3.2vw, 2.65rem); letter-spacing: -.045em; line-height: 1.12; }
 .heading p, .next-intro p { color: var(--muted); margin-top: .4rem; line-height: 1.45; }
-.next-card { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: 1rem 1.2rem; border: 1px solid #d6e3d5; border-radius: 12px; background: #eef5eb; margin-bottom: 1.45rem; }
+.next-card { border: 1px solid #d6e3d5; border-radius: 12px; background: #fff; margin-bottom: 1.45rem; overflow: hidden; }
+.next-header { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; padding: .9rem 1.15rem; background: #eef5eb; }
 .next-intro { display: flex; align-items: center; gap: .8rem; }
 .next-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: #d7e9d4; color: #28563f; font-weight: 800; flex-shrink: 0; }
 .next-intro h2 { font-size: 1rem; }
@@ -50,6 +51,20 @@ h1 { font-size: clamp(2rem, 3.2vw, 2.65rem); letter-spacing: -.045em; line-heigh
 .secondary[aria-pressed="true"], .primary { background: var(--green); color: white; border-color: var(--green); }
 .primary:hover, .secondary[aria-pressed="true"]:hover { background: #194a36; }
 #due-count { display: inline-block; min-width: 1.35rem; border-radius: 50px; background: var(--soft); color: #254a35; margin-left: .25rem; padding: .1rem .24rem; }
+.queue-group { border-top: 1px solid var(--line); }
+.queue-heading { padding: .5rem 1.15rem; background: #f7f8f5; color: var(--muted); font-size: .8rem; }
+.queue-list { margin: 0; padding: 0; list-style: none; }
+.queue-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, auto) auto; gap: .5rem 1rem; align-items: center; padding: .55rem 1.15rem; }
+.queue-item + .queue-item { border-top: 1px solid var(--line); }
+.queue-details { min-width: 0; }
+.queue-details .step { min-height: 30px; font-size: .9rem; }
+.queue-company, .queue-date { font-size: .83rem; color: var(--muted); }
+.queue-date[data-overdue="true"] { color: #8a3f2f; font-weight: 650; }
+.queue-actions { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: end; }
+.queue-actions button { padding-inline: .55rem; font-size: .82rem; }
+.queue-empty { padding: 1.05rem 1.15rem; color: var(--muted); }
+.action-feedback { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; padding: .55rem 1.15rem; border-top: 1px solid #d6e3d5; background: #f7fbf5; }
+.action-feedback p { margin-right: auto; font-size: .88rem; font-weight: 650; }
 .tracker { border: 1px solid var(--line); border-radius: 12px; background: white; }
 .stages { display: flex; overflow: auto; gap: 1.25rem; padding: 0 1.15rem; border-bottom: 1px solid var(--line); }
 .stages button { border: 0; border-bottom: 3px solid transparent; padding: .9rem 0 .75rem; color: var(--muted); background: transparent; font-size: .9rem; font-weight: 650; white-space: nowrap; }
@@ -109,6 +124,9 @@ dialog::backdrop { background: #15211966; }
   .rail-links > * { white-space: nowrap; }
   .topbar { padding-inline: .85rem; gap: .65rem; height: 60px; }
   main { padding-top: 1.25rem; }
+  .queue-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .queue-actions { grid-column: 1 / -1; justify-content: start; }
+  .queue-actions button { min-height: 44px; }
   table, tbody { display: block; }
   thead { display: block; background: #f7f8f5; border-top: 1px solid var(--line); }
   thead tr { display: flex; justify-content: flex-end; }
@@ -125,7 +143,7 @@ dialog::backdrop { background: #15211966; }
 @media (max-width: 414px) {
   .brand { font-size: 0; }
   .prototype { font-size: .72rem; }
-  .next-card { padding: .8rem; }
+  .next-header, .queue-item, .queue-heading { padding-inline: .8rem; }
   .status { font-size: .72rem; }
 }
 .jobs-nav { display: flex; align-items: center; align-self: stretch; gap: 1.35rem; margin-right: auto; color: var(--muted); font-size: .9rem; }
