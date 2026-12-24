@@ -33,17 +33,3 @@ Each job has room for one current step. Snooze moves an overdue step to tomorrow
 
 A follow-up usability test could ask students with several applications to find which one needs action next. Compare time and skipped tasks with the existing tracker.
 <<<<<<< HEAD
-
-## AI use
-
-ChatGPT Work with Codex reviewed public product documentation, proposed and implemented the feature, and drafted the submission copy. The project rules were to use fictional data, keep the change to one student workflow, distinguish documented behavior from hypotheses, and verify interactions before claiming they work. The student chose to expand the proposal with the prioritized queue, reversible actions, and calendar export while keeping GitHub Pages as the deployment target.
-
-Codex’s initial layout used generic career portal navigation. After seeing the real Jobs screenshot, it added the Jobs, Search, and Saved context and moved secondary destinations into the sidebar. This makes it easier to recognize where the feature would live.
-
-## Publish on GitHub Pages
-
-Push these files to a public GitHub repository. In **Settings → Pages**, choose **Deploy from a branch**, then select **main** and **/(root)**. Once GitHub shows the live URL, open it in a private browser window and repeat the walkthrough above.
-
-=======
->>>>>>> bc72f70b1a4a3d3e67dbdacb649289597cdb4478
-[GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
