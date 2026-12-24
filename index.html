@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independent student job tracker prototype with private, dated next steps.">
+  <title>My jobs · Next steps prototype</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to My jobs</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Career workspace"><span class="brand-mark" aria-hidden="true">↗</span></a>
+    <div class="jobs-nav"><strong>Jobs</strong><span>Search</span><a href="#main" aria-current="page">Saved</a></div>
+    <span class="prototype"><span></span>Prototype with made-up data</span>
+    <details class="account"><summary aria-label="Demo student account">MP</summary>
+      <div class="account-card"><strong>Mara Pellin</strong><small>Demo student</small><a href="#main">My jobs</a></div>
+    </details>
+  </header>
+  <div class="layout">
+    <aside class="rail" aria-label="Student workspace">
+      <div class="rail-links">
+        <span>⌂ <span>Home</span></span>
+        <a href="#main" aria-current="page">▤ <span>Jobs</span></a>
+        <span>✦ <span>Jobs toolkit</span></span>
+        <hr>
+        <span>◇ <span>Inbox</span></span>
+        <span>□ <span>Events</span></span>
+        <span>◉ <span>People</span></span>
+        <span>▧ <span>Employers</span></span>
+        <span>▱ <span>Feed</span></span>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="heading"><div><h1>My jobs</h1><p>Keep track of your saved jobs and applications.</p></div></div>
+      <section class="next-card" aria-labelledby="next-title">
+        <div class="next-intro"><span class="next-mark" aria-hidden="true">✓</span><div><h2 id="next-title">Your next steps</h2><p id="next-copy">See what needs your attention in the next 7 days.</p></div></div>
+        <button id="due-toggle" class="secondary" aria-pressed="false" type="button">Due soon <span id="due-count">0</span></button>
+      </section>
+      <section class="tracker" aria-label="Job tracker">
+        <div role="group" aria-label="Filter by job status" class="stages" id="stages"></div>
+        <div class="table-toolbar">
+          <p id="results" role="status"></p>
+          <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search company or role" aria-label="Search company or role"></label>
+        </div>
+        <div class="table-wrap">
+          <table aria-label="My jobs">
+            <thead><tr>
+              <th scope="col">Company / Role</th><th scope="col">Location</th>
+              <th scope="col" id="updated-heading"><button id="sort" type="button">Date updated <span id="direction" aria-hidden="true">↓</span></button></th>
+              <th scope="col">Status</th><th scope="col">Next step</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div id="empty" class="empty" hidden><h3>Nothing to show</h3><p id="empty-copy"></p><button id="clear" class="secondary" type="button">Clear filters</button></div>
+      </section>
+      <p id="storage-note" class="storage-note" hidden role="status"></p>
+      <p id="notice" class="sr-only" role="status"></p>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="editor-title" aria-describedby="editor-help">
+    <form id="step-form">
+      <div class="dialog-header"><div><h2 id="editor-title">Add next step</h2><p id="job-context"></p></div><button type="button" class="close" aria-label="Close next step editor">×</button></div>
+      <p id="editor-help">Next steps are personal and saved in this browser. Use example details in this demo.</p>
+      <label for="task">What will you do?</label>
+      <input id="task" name="task" required maxlength="90" placeholder="e.g. Follow up with the recruiter">
+      <label for="due">Due date</label>
+      <input id="due" name="due" required type="date">
+      <div class="dialog-actions">
+        <button id="remove" class="danger" type="button" hidden>Remove</button>
+        <button id="cancel" class="secondary" type="button">Cancel</button>
+        <button id="save" class="primary" type="submit">Save next step</button>
+        <button id="complete" class="primary" type="button" hidden>Mark complete</button>
+        <button id="reopen" class="primary" type="button" hidden>Reopen step</button>
+      </div>
+    </form>
+  </dialog>
+  <noscript>This prototype needs JavaScript to let you manage next steps.</noscript>
+</body>
+</html>
